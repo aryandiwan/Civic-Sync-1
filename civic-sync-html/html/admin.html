@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civic Connect — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/forms.css" rel="stylesheet" />
+    <link href="../css/admin.css" rel="stylesheet" />
+  </head>
+  <body class="page-admin">
+
+    <!-- Left panel -->
+    <aside class="panel-left">
+      <div class="circle-inner"></div>
+
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 14 14">
+            <circle cx="7" cy="5" r="2.5"/>
+            <path d="M2 13c0-2.76 2.24-5 5-5s5 2.24 5 5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Civic Connect</span>
+      </div>
+
+      <div class="hero">
+        <span class="eyebrow">Admin console</span>
+        <h2 class="hero-heading">
+          Manage the city.<br>
+          <span class="accent">Route teams.</span>
+          See it all.
+        </h2>
+        <p class="hero-desc">Overview, map, routing board, and analytics for Clean &amp; Green Jabalpur operations.</p>
+      </div>
+
+      <ul class="admin-sidebar">
+        <li><a class="nav-link active" href="#" data-tab="overview"><i class="bi bi-grid"></i> Overview</a></li>
+        <li><a class="nav-link" href="#" data-tab="map"><i class="bi bi-map"></i> Map view</a></li>
+        <li><a class="nav-link" href="#" data-tab="tasks"><i class="bi bi-kanban"></i> Tasks</a></li>
+        <li><a class="nav-link" href="#" data-tab="analytics"><i class="bi bi-bar-chart"></i> Analytics</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="btn-sidebar btn-sidebar-outline"><i class="bi bi-person"></i> Profile</a>
+        <button type="button" class="btn-sidebar btn-sidebar-ghost" id="btnLogoutSidebar"><i class="bi bi-box-arrow-right"></i> Log out</button>
+      </div>
+    </aside>
+
+    <!-- Right panel -->
+    <div class="panel-right">
+      <div class="admin-topbar">
+        <div>
+          <span class="admin-tag">Operations</span>
+          <h1 class="admin-title" id="adminPageTitle">Overview</h1>
+        </div>
+        <div class="mobile-controls">
+          <select class="form-select-mobile" id="mobileTab" aria-label="Section">
+            <option value="overview">Overview</option>
+            <option value="map">Map</option>
+            <option value="tasks">Tasks</option>
+            <option value="analytics">Analytics</option>
+          </select>
+          <a href="profile.html" class="btn-sidebar btn-sidebar-outline" style="border-color:var(--border);color:var(--leaf);background:var(--cream)"><i class="bi bi-person"></i></a>
+          <button type="button" class="btn btn-danger-outline" id="btnLogoutMobile">Log out</button>
+        </div>
+      </div>
+
+      <div class="admin-scroll">
+        <!-- Overview -->
+        <section id="tab-overview" class="admin-tab">
+          <div class="metrics-row">
+            <div class="metric-card">
+              <p class="metric-label">Open issues</p>
+              <p class="metric-value" id="metricOpen">0</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Avg response</p>
+              <p class="metric-value">22h</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-label">Clean &amp; green score</p>
+              <p class="metric-value">7.8</p>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-card-title">Department load</h3>
+            <div class="dept-grid" id="deptCards"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-card-title">All issues</h3>
+            <div id="adminIssueList"></div>
+          </div>
+        </section>
+
+        <!-- Map -->
+        <section id="tab-map" class="admin-tab d-none">
+          <p class="tab-hint">Heatmap of reported issues across Jabalpur</p>
+          <div id="adminMap"></div>
+        </section>
+
+        <!-- Tasks -->
+        <section id="tab-tasks" class="admin-tab d-none">
+          <p class="tab-hint">Drag cards between departments to re-route</p>
+          <div class="kanban-row" id="kanban"></div>
+        </section>
+
+        <!-- Analytics -->
+        <section id="tab-analytics" class="admin-tab d-none">
+          <div class="charts-row">
+            <div class="panel-card">
+              <h3 class="panel-card-title">Issues this month</h3>
+              <div class="chart-box"><canvas id="chartMonthly"></canvas></div>
+            </div>
+            <div class="panel-card">
+              <h3 class="panel-card-title">Avg resolution by department</h3>
+              <div class="chart-box"><canvas id="chartResolution"></canvas></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Issue modal -->
+    <div class="modal-overlay" id="issueModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Issue details</h5>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-outline" id="modalDelete">Delete</button>
+          <button type="button" class="btn btn-primary" id="modalSave">Save changes</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/issues.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

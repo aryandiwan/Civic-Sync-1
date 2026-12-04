@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civic Connect — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/forms.css" rel="stylesheet" />
+    <link href="../css/login.css" rel="stylesheet" />
+  </head>
+  <body class="page-login">
+
+    <!-- Left panel -->
+    <div class="panel-left" aria-hidden="true">
+      <div class="circle-inner"></div>
+
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 14 14">
+            <circle cx="7" cy="5" r="2.5"/>
+            <path d="M2 13c0-2.76 2.24-5 5-5s5 2.24 5 5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Civic Connect</span>
+      </div>
+
+      <div class="hero">
+        <span class="eyebrow">Clean &amp; Green Jabalpur</span>
+        <h2 class="hero-heading">
+          Your city.<br>
+          <span class="accent">Your voice.</span>
+          Your impact.
+        </h2>
+        <p class="hero-desc">Report civic issues, track resolutions, and help build a cleaner Jabalpur â€” one report at a time.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-num">1.2k</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">22h</span>
+          <span class="stat-label">Avg response</span>
+        </div>
+        <div class="stat">
+          <div class="score-ring">
+            <span class="stat-num">7.8</span>
+            <span class="score-dot"></span>
+          </div>
+          <span class="stat-label">City score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right login panel -->
+    <div class="panel-right">
+      <div class="login-box">
+        <div class="login-header">
+          <span class="login-tag">Welcome back</span>
+          <h1 class="login-title">Sign in</h1>
+          <p class="login-sub">Sign in to continue</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="userId">User ID</label>
+            <div class="input-wrap">
+              <input type="text" id="userId" placeholder="admin or user" autocomplete="username" required />
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="5.5" r="2.5"/>
+                <path d="M2.5 14c0-3.04 2.46-5.5 5.5-5.5s5.5 2.46 5.5 5.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="3" y="7" width="10" height="7" rx="2"/>
+                <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="error-msg" id="loginError" role="alert">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#a32d2d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3M8 11h.01"/></svg>
+            <span id="loginErrorText"></span>
+          </div>
+
+          <button type="submit" class="btn-login">
+            Sign in
+            <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </button>
+        </form>
+<div class="cred-row">
+              <span class="cred-role">Citizen</span>
+              <span class="cred-val">user / 123</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/login.js"></script>
+  </body>
+</html>

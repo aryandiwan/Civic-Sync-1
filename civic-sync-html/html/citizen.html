@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civic Connect — Citizen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/forms.css" rel="stylesheet" />
+    <link href="../css/citizen.css" rel="stylesheet" />
+  </head>
+  <body class="page-citizen">
+
+    <!-- Left panel (same as login) -->
+    <div class="panel-left" aria-hidden="true">
+      <div class="circle-inner"></div>
+
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 14 14">
+            <circle cx="7" cy="5" r="2.5"/>
+            <path d="M2 13c0-2.76 2.24-5 5-5s5 2.24 5 5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Civic Connect</span>
+      </div>
+
+      <div class="hero">
+        <span class="eyebrow">Clean &amp; Green Jabalpur</span>
+        <h2 class="hero-heading">
+          Your city.<br>
+          <span class="accent">Your voice.</span>
+          Your impact.
+        </h2>
+        <p class="hero-desc">Report civic issues, track resolutions, and help build a cleaner Jabalpur â€” one report at a time.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-num">1.2k</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">22h</span>
+          <span class="stat-label">Avg response</span>
+        </div>
+        <div class="stat">
+          <div class="score-ring">
+            <span class="stat-num">7.8</span>
+            <span class="score-dot"></span>
+          </div>
+          <span class="stat-label">City score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel â€” citizen dashboard -->
+    <div class="panel-right">
+      <div class="citizen-topbar">
+        <div>
+          <span class="citizen-tag">Citizen dashboard</span>
+          <h1 class="citizen-greeting">My reports</h1>
+        </div>
+        <a href="profile.html" class="btn-profile">
+          <i class="bi bi-person-circle"></i> Profile
+        </a>
+      </div>
+
+      <div class="citizen-scroll">
+        <div class="cta-card">
+          <div>
+            <h2>Report an issue</h2>
+            <p>Trash, potholes, streetlights, and more â€” we route it to the right department.</p>
+          </div>
+          <button type="button" class="btn-report" id="btnOpenReport">
+            <i class="bi bi-plus-lg"></i> New report
+          </button>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Recent reports</h2>
+          <span class="section-meta" id="totalCount">0 total</span>
+        </div>
+        <div id="issueList"></div>
+
+        <div class="tracking-card" id="trackingCard" style="display: none;">
+          <h3 class="tracking-title">Track status</h3>
+          <ol class="timeline" id="timeline"></ol>
+          <button type="button" class="btn-delete" id="btnDeleteIssue">
+            <i class="bi bi-trash"></i> Delete this report
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report sheet -->
+    <div class="report-sheet" id="reportSheet">
+      <div class="report-sheet-inner">
+        <div class="sheet-header">
+          <button type="button" class="sheet-close" id="btnCloseSheet">
+            <i class="bi bi-arrow-left"></i> Back
+          </button>
+          <span class="sheet-title">New report</span>
+          <span class="sheet-time">~2 min</span>
+        </div>
+
+        <div class="step-indicator" id="stepIndicator">
+          <div class="step-item active" data-step="0">
+            <span class="step-badge">1</span>
+            <span>Details</span>
+          </div>
+          <div class="step-item" data-step="1">
+            <span class="step-badge">2</span>
+            <span>Location</span>
+          </div>
+          <div class="step-item" data-step="2">
+            <span class="step-badge">3</span>
+            <span>Review</span>
+          </div>
+        </div>
+
+        <form id="reportForm">
+          <div class="report-step active" data-step="0">
+            <div class="form-group">
+              <label class="form-label" for="reportTitle">What's happening?</label>
+              <input type="text" class="form-control" id="reportTitle" placeholder="Short title (min 4 characters)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reportCategory">Category</label>
+              <select class="form-control" id="reportCategory">
+                <option>Trash</option>
+                <option>Pothole</option>
+                <option>Streetlight</option>
+                <option>Water Leak</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reportDescription">Description</label>
+              <textarea class="form-control" id="reportDescription" placeholder="At least a short sentence"></textarea>
+            </div>
+</div>
+
+          <div class="report-step" data-step="1">
+            <div class="form-group">
+              <label class="form-label" for="reportLocation">Where is it?</label>
+              <input type="text" class="form-control" id="reportLocation" placeholder="Landmark or address" />
+            </div>
+            <button type="button" class="btn-action btn-primary" id="btnUseLocation">
+              <i class="bi bi-geo-alt"></i> Use current location
+            </button>
+            <p id="locationStatus" class="hint-text">
+              Uses your device GPS when allowed. If blocked, a sample Jabalpur location is used.
+            </p>
+          </div>
+
+          <div class="report-step" data-step="2">
+            <div class="form-group">
+              <label class="form-label">Attachments (optional)</label>
+              <input type="file" accept="image/*" capture="environment" class="d-none" id="reportPhotoInput" />
+              <button type="button" class="btn-action" id="btnPickPhoto">
+                <i class="bi bi-camera"></i> Add photo
+              </button>
+            </div>
+            <img id="photoPreview" class="photo-preview d-none" alt="Preview" />
+            <button type="button" class="btn-delete d-none" id="btnRemovePhoto" style="margin-bottom: 0.75rem;">
+              Remove photo
+            </button>
+            <div class="alert-info">
+              Report will route to <strong id="routedDept">Sanitation</strong> department.
+            </div>
+          </div>
+
+          <div class="btn-actions">
+            <button type="button" class="btn-action" id="btnPrevStep">Back</button>
+            <button type="button" class="btn-action btn-primary" id="btnNextStep">Next step</button>
+            <button type="submit" class="btn-action btn-primary d-none" id="btnSubmitReport">Submit report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/issues.js"></script>
+    <script src="../js/citizen.js"></script>
+  </body>
+</html>
